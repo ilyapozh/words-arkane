@@ -1,23 +1,32 @@
-import { List, ListItem, ListItemText, Chip, Stack } from '@mui/material';
+import { List, ListItem, ListItemText, Chip, Paper } from '@mui/material';
 
-type Props = {
-  words: string[];
-};
+type Props = { words: string[] };
 
 export default function WordBar({ words }: Props) {
   if (words.length === 0) {
-    return <Chip label="No words yet" size="small" />;
+    return <Chip label="No words yet" size="small" color="default" />;
   }
+
   return (
-    <Stack spacing={1}>
-      <Chip label={`${words.length} collected`} size="small" />
+    <Paper variant="outlined" sx={{ p: 1, bgcolor: 'background.default' }}>
       <List dense sx={{ py: 0 }}>
         {words.map((w, i) => (
-          <ListItem key={`${w}-${i}`} sx={{ py: 0 }}>
-            <ListItemText primary={w} />
+          <ListItem
+            key={`${w}-${i}`}
+            sx={{
+              py: 0.25,
+              my: 0.25,
+              borderRadius: 1, 
+              '&:hover': { bgcolor: 'action.hover' },
+            }}
+          >
+            <ListItemText
+              primary={w}
+              primaryTypographyProps={{ fontSize: 14, letterSpacing: 0.2 }}
+            />
           </ListItem>
         ))}
       </List>
-    </Stack>
+    </Paper>
   );
 }

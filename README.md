@@ -2,7 +2,6 @@
 
 # Project structure
 
-arkawords/                 # Root project folder
 ├── node_modules/          # Installed dependencies
 ├── public/                # Public assets (favicon, etc.)
 ├── index.html             # Vite entry HTML
@@ -21,4 +20,7 @@ arkawords/                 # Root project folder
     │   └── types.ts       # Shared type definitions
     │
     └── ui/                # UI-only components
-        └── WordBar.tsx    # Right-side collected words bar
+    │    └── WordBar.tsx    # Right-side collected words bar
+    │
+    └── hooks/                    # Hooks
+        └── useElementSize.tsx    # Responsive components sizes
